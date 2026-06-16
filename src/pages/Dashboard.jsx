@@ -1,9 +1,13 @@
-import { users } from "../data/user";
+import { users as staticUsers } from "../data/user";
 import { removeToken } from "../utils/auth";
 import { useNavigate } from "react-router-dom";
 
 export default function Dashboard() {
   const navigate = useNavigate();
+
+  // Static users + localstorage wale naye registered users dono ko mila lo
+  const dynamicUsers = JSON.parse(localStorage.getItem("registered_users") || "[]");
+  const allUsers = [...staticUsers, ...dynamicUsers];
 
   const logout = () => {
     removeToken();
@@ -25,7 +29,7 @@ export default function Dashboard() {
       <main className="p-6 max-w-7xl mx-auto">
         <h2 className="text-xl font-semibold mb-6 text-gray-200">All Users</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {users.map((user) => (
+          {allUsers.map((user) => (
             <div
               key={user.id}
               className="bg-white/40 backdrop-blur-md rounded-xl shadow-lg p-10 hover:shadow-2xl transition-shadow transform hover:-translate-y-1"
